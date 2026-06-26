@@ -1,0 +1,506 @@
+ce/page.tsx               |    0
+ {app => .migration-backup/app}/tone/page.tsx                   |    0
+ eslint.config.mjs => .migration-backup/eslint.config.mjs       |    0
+ next.config.ts => .migration-backup/next.config.ts             |    0
+ package-lock.json => .migration-backup/package-lock.json       |    0
+ .migration-backup/package.json                                 |   27 +
+ postcss.config.mjs => .migration-backup/postcss.config.mjs     |    0
+ {public => .migration-backup/public}/file.svg                  |    0
+ {public => .migration-backup/public}/globe.svg                 |    0
+ {public => .migration-backup/public}/next.svg                  |    0
+ {public => .migration-backup/public}/vercel.svg                |    0
+ {public => .migration-backup/public}/window.svg                |    0
+ .migration-backup/tsconfig.json                                |   34 +
+ .npmrc                                                         |    2 +
+ .replit                                                        |   20 +
+ .replitignore                                                  |    5 +
+ artifacts/api-server/.replit-artifact/artifact.toml            |   32 +
+ artifacts/api-server/build.mjs                                 |  126 +
+ artifacts/api-server/package.json                              |   33 +
+ artifacts/api-server/src/app.ts                                |   34 +
+ artifacts/api-server/src/index.ts                              |   25 +
+ artifacts/api-server/src/lib/.gitkeep                          |    0
+ artifacts/api-server/src/lib/logger.ts                         |   20 +
+ artifacts/api-server/src/middlewares/.gitkeep                  |    0
+ artifacts/api-server/src/routes/health.ts                      |   11 +
+ artifacts/api-server/src/routes/index.ts                       |   12 +
+ artifacts/api-server/src/routes/practice.ts                    |   43 +
+ artifacts/api-server/src/routes/tone.ts                        |   58 +
+ artifacts/api-server/tsconfig.json                             |   19 +
+ artifacts/mockup-sandbox/.replit-artifact/artifact.toml        |   17 +
+ artifacts/mockup-sandbox/components.json                       |   21 +
+ artifacts/mockup-sandbox/index.html                            |   31 +
+ artifacts/mockup-sandbox/mockupPreviewPlugin.ts                |  180 ++
+ artifacts/mockup-sandbox/package.json                          |   74 +
+ artifacts/mockup-sandbox/src/.generated/mockup-components.ts   |    5 +
+ artifacts/mockup-sandbox/src/App.tsx                           |  146 ++
+ artifacts/mockup-sandbox/src/components/ui/accordion.tsx       |   55 +
+ artifacts/mockup-sandbox/src/components/ui/alert-dialog.tsx    |  139 ++
+ artifacts/mockup-sandbox/src/components/ui/alert.tsx           |   59 +
+ artifacts/mockup-sandbox/src/components/ui/aspect-ratio.tsx    |    5 +
+ artifacts/mockup-sandbox/src/components/ui/avatar.tsx          |   50 +
+ artifacts/mockup-sandbox/src/components/ui/badge.tsx           |   37 +
+ artifacts/mockup-sandbox/src/components/ui/breadcrumb.tsx      |  115 +
+ artifacts/mockup-sandbox/src/components/ui/button-group.tsx    |   83 +
+ artifacts/mockup-sandbox/src/components/ui/button.tsx          |   58 +
+ artifacts/mockup-sandbox/src/components/ui/calendar.tsx        |  213 ++
+ artifacts/mockup-sandbox/src/components/ui/card.tsx            |   76 +
+ artifacts/mockup-sandbox/src/components/ui/carousel.tsx        |  260 ++
+ artifacts/mockup-sandbox/src/components/ui/chart.tsx           |  365 +++
+ artifacts/mockup-sandbox/src/components/ui/checkbox.tsx        |   28 +
+ artifacts/mockup-sandbox/src/components/ui/collapsible.tsx     |   11 +
+ artifacts/mockup-sandbox/src/components/ui/command.tsx         |  153 ++
+ artifacts/mockup-sandbox/src/components/ui/context-menu.tsx    |  198 ++
+ artifacts/mockup-sandbox/src/components/ui/dialog.tsx          |  120 +
+ artifacts/mockup-sandbox/src/components/ui/drawer.tsx          |  116 +
+ artifacts/mockup-sandbox/src/components/ui/dropdown-menu.tsx   |  201 ++
+ artifacts/mockup-sandbox/src/components/ui/empty.tsx           |  104 +
+ artifacts/mockup-sandbox/src/components/ui/field.tsx           |  244 ++
+ artifacts/mockup-sandbox/src/components/ui/form.tsx            |  176 ++
+ artifacts/mockup-sandbox/src/components/ui/hover-card.tsx      |   27 +
+ artifacts/mockup-sandbox/src/components/ui/input-group.tsx     |  165 ++
+ artifacts/mockup-sandbox/src/components/ui/input-otp.tsx       |   69 +
+ artifacts/mockup-sandbox/src/components/ui/input.tsx           |   22 +
+ artifacts/mockup-sandbox/src/components/ui/item.tsx            |  193 ++
+ artifacts/mockup-sandbox/src/components/ui/kbd.tsx             |   28 +
+ artifacts/mockup-sandbox/src/components/ui/label.tsx           |   26 +
+ artifacts/mockup-sandbox/src/components/ui/menubar.tsx         |  254 ++
+ artifacts/mockup-sandbox/src/components/ui/navigation-menu.tsx |  128 +
+ artifacts/mockup-sandbox/src/components/ui/pagination.tsx      |  117 +
+ artifacts/mockup-sandbox/src/components/ui/popover.tsx         |   31 +
+ artifacts/mockup-sandbox/src/components/ui/progress.tsx        |   28 +
+ artifacts/mockup-sandbox/src/components/ui/radio-group.tsx     |   42 +
+ artifacts/mockup-sandbox/src/components/ui/resizable.tsx       |   45 +
+ artifacts/mockup-sandbox/src/components/ui/scroll-area.tsx     |   46 +
+ artifacts/mockup-sandbox/src/components/ui/select.tsx          |  159 ++
+ artifacts/mockup-sandbox/src/components/ui/separator.tsx       |   29 +
+ artifacts/mockup-sandbox/src/components/ui/sheet.tsx           |  140 ++
+ artifacts/mockup-sandbox/src/components/ui/sidebar.tsx         |  714 ++++++
+ artifacts/mockup-sandbox/src/components/ui/skeleton.tsx        |   15 +
+ artifacts/mockup-sandbox/src/components/ui/slider.tsx          |   26 +
+ artifacts/mockup-sandbox/src/components/ui/sonner.tsx          |   31 +
+ artifacts/mockup-sandbox/src/components/ui/spinner.tsx         |   16 +
+ artifacts/mockup-sandbox/src/components/ui/switch.tsx          |   27 +
+ artifacts/mockup-sandbox/src/components/ui/table.tsx           |  120 +
+ artifacts/mockup-sandbox/src/components/ui/tabs.tsx            |   53 +
+ artifacts/mockup-sandbox/src/components/ui/textarea.tsx        |   22 +
+ artifacts/mockup-sandbox/src/components/ui/toast.tsx           |  127 +
+ artifacts/mockup-sandbox/src/components/ui/toaster.tsx         |   33 +
+ artifacts/mockup-sandbox/src/components/ui/toggle-group.tsx    |   61 +
+ artifacts/mockup-sandbox/src/components/ui/toggle.tsx          |   43 +
+ artifacts/mockup-sandbox/src/components/ui/tooltip.tsx         |   32 +
+ artifacts/mockup-sandbox/src/hooks/use-mobile.tsx              |   19 +
+ artifacts/mockup-sandbox/src/hooks/use-toast.ts                |  189 ++
+ artifacts/mockup-sandbox/src/index.css                         |  185 ++
+ artifacts/mockup-sandbox/src/lib/utils.ts                      |    6 +
+ artifacts/mockup-sandbox/src/main.tsx                          |    5 +
+ artifacts/mockup-sandbox/tsconfig.json                         |   18 +
+ artifacts/mockup-sandbox/vite.config.ts                        |   71 +
+ artifacts/toneflow/.replit-artifact/artifact.toml              |   31 +
+ artifacts/toneflow/components.json                             |   20 +
+ artifacts/toneflow/index.html                                  |   24 +
+ artifacts/toneflow/package.json                                |   77 +
+ artifacts/toneflow/public/favicon.svg                          |    3 +
+ artifacts/toneflow/public/file.svg                             |    1 +
+ artifacts/toneflow/public/globe.svg                            |    1 +
+ artifacts/toneflow/public/next.svg                             |    1 +
+ artifacts/toneflow/public/opengraph.jpg                        |  Bin 0 -> 29301 bytes
+ artifacts/toneflow/public/robots.txt                           |    2 +
+ artifacts/toneflow/public/vercel.svg                           |    1 +
+ artifacts/toneflow/public/window.svg                           |    1 +
+ artifacts/toneflow/src/App.tsx                                 |   38 +
+ artifacts/toneflow/src/components/ui/accordion.tsx             |   55 +
+ artifacts/toneflow/src/components/ui/alert-dialog.tsx          |  139 ++
+ artifacts/toneflow/src/components/ui/alert.tsx                 |   59 +
+ artifacts/toneflow/src/components/ui/aspect-ratio.tsx          |    5 +
+ artifacts/toneflow/src/components/ui/avatar.tsx                |   50 +
+ artifacts/toneflow/src/components/ui/badge.tsx                 |   43 +
+ artifacts/toneflow/src/components/ui/breadcrumb.tsx            |  115 +
+ artifacts/toneflow/src/components/ui/button-group.tsx          |   83 +
+ artifacts/toneflow/src/components/ui/button.tsx                |   65 +
+ artifacts/toneflow/src/components/ui/calendar.tsx              |  213 ++
+ artifacts/toneflow/src/components/ui/card.tsx                  |   76 +
+ artifacts/toneflow/src/components/ui/carousel.tsx              |  260 ++
+ artifacts/toneflow/src/components/ui/chart.tsx                 |  367 +++
+ artifacts/toneflow/src/components/ui/checkbox.tsx              |   28 +
+ artifacts/toneflow/src/components/ui/collapsible.tsx           |   11 +
+ artifacts/toneflow/src/components/ui/command.tsx               |  153 ++
+ artifacts/toneflow/src/components/ui/context-menu.tsx          |  198 ++
+ artifacts/toneflow/src/components/ui/dialog.tsx                |  120 +
+ artifacts/toneflow/src/components/ui/drawer.tsx                |  116 +
+ artifacts/toneflow/src/components/ui/dropdown-menu.tsx         |  201 ++
+ artifacts/toneflow/src/components/ui/empty.tsx                 |  104 +
+ artifacts/toneflow/src/components/ui/field.tsx                 |  244 ++
+ artifacts/toneflow/src/components/ui/form.tsx                  |  176 ++
+ artifacts/toneflow/src/components/ui/hover-card.tsx            |   27 +
+ artifacts/toneflow/src/components/ui/input-group.tsx           |  168 ++
+ artifacts/toneflow/src/components/ui/input-otp.tsx             |   69 +
+ artifacts/toneflow/src/components/ui/input.tsx                 |   22 +
+ artifacts/toneflow/src/components/ui/item.tsx                  |  193 ++
+ artifacts/toneflow/src/components/ui/kbd.tsx                   |   28 +
+ artifacts/toneflow/src/components/ui/label.tsx                 |   26 +
+ artifacts/toneflow/src/components/ui/menubar.tsx               |  254 ++
+ artifacts/toneflow/src/components/ui/navigation-menu.tsx       |  128 +
+ artifacts/toneflow/src/components/ui/pagination.tsx            |  117 +
+ artifacts/toneflow/src/components/ui/popover.tsx               |   31 +
+ artifacts/toneflow/src/components/ui/progress.tsx              |   28 +
+ artifacts/toneflow/src/components/ui/radio-group.tsx           |   42 +
+ artifacts/toneflow/src/components/ui/resizable.tsx             |   45 +
+ artifacts/toneflow/src/components/ui/scroll-area.tsx           |   46 +
+ artifacts/toneflow/src/components/ui/select.tsx                |  159 ++
+ artifacts/toneflow/src/components/ui/separator.tsx             |   29 +
+ artifacts/toneflow/src/components/ui/sheet.tsx                 |  140 ++
+ artifacts/toneflow/src/components/ui/sidebar.tsx               |  727 ++++++
+ artifacts/toneflow/src/components/ui/skeleton.tsx              |   15 +
+ artifacts/toneflow/src/components/ui/slider.tsx                |   26 +
+ artifacts/toneflow/src/components/ui/sonner.tsx                |   31 +
+ artifacts/toneflow/src/components/ui/spinner.tsx               |   16 +
+ artifacts/toneflow/src/components/ui/switch.tsx                |   27 +
+ artifacts/toneflow/src/components/ui/table.tsx                 |  120 +
+ artifacts/toneflow/src/components/ui/tabs.tsx                  |   53 +
+ artifacts/toneflow/src/components/ui/textarea.tsx              |   22 +
+ artifacts/toneflow/src/components/ui/toast.tsx                 |  127 +
+ artifacts/toneflow/src/components/ui/toaster.tsx               |   33 +
+ artifacts/toneflow/src/components/ui/toggle-group.tsx          |   61 +
+ artifacts/toneflow/src/components/ui/toggle.tsx                |   43 +
+ artifacts/toneflow/src/components/ui/tooltip.tsx               |   32 +
+ artifacts/toneflow/src/hooks/use-mobile.tsx                    |   19 +
+ artifacts/toneflow/src/hooks/use-toast.ts                      |  191 ++
+ artifacts/toneflow/src/index.css                               |  129 +
+ artifacts/toneflow/src/lib/utils.ts                            |    6 +
+ artifacts/toneflow/src/main.tsx                                |    5 +
+ artifacts/toneflow/src/pages/chat.tsx                          |   83 +
+ artifacts/toneflow/src/pages/home.tsx                          |   58 +
+ artifacts/toneflow/src/pages/not-found.tsx                     |   21 +
+ artifacts/toneflow/src/pages/practice.tsx                      |  280 +++
+ artifacts/toneflow/src/pages/tone.tsx                          |  148 ++
+ artifacts/toneflow/tsconfig.json                               |   24 +
+ artifacts/toneflow/vite.config.ts                              |   75 +
+ lib/api-client-react/package.json                              |   15 +
+ lib/api-client-react/src/custom-fetch.ts                       |  371 +++
+ lib/api-client-react/src/generated/api.schemas.ts              |   10 +
+ lib/api-client-react/src/generated/api.ts                      |  101 +
+ lib/api-client-react/src/index.ts                              |    4 +
+ lib/api-client-react/tsconfig.json                             |   12 +
+ lib/api-spec/openapi.yaml                                      |   36 +
+ lib/api-spec/orval.config.ts                                   |   72 +
+ lib/api-spec/package.json                                      |   11 +
+ lib/api-zod/package.json                                       |   12 +
+ lib/api-zod/src/generated/api.ts                               |   16 +
+ lib/api-zod/src/generated/types/healthStatus.ts                |   11 +
+ lib/api-zod/src/generated/types/index.ts                       |    9 +
+ lib/api-zod/src/index.ts                                       |    2 +
+ lib/api-zod/tsconfig.json                                      |   11 +
+ lib/db/drizzle.config.ts                                       |   14 +
+ lib/db/package.json                                            |   25 +
+ lib/db/src/index.ts                                            |   16 +
+ lib/db/src/schema/index.ts                                     |   20 +
+ lib/db/tsconfig.json                                           |   12 +
+ package.json                                                   |   31 +-
+ pnpm-lock.yaml                                                 | 5609 +++++++++++++++++++++++++++++++++++++++++++
+ pnpm-workspace.yaml                                            |  160 ++
+ replit.md                                                      |   51 +
+ scripts/package.json                                           |   14 +
+ scripts/post-merge.sh                                          |    4 +
+ scripts/src/hello.ts                                           |    1 +
+ scripts/tsconfig.json                                          |    9 +
+ tsconfig.base.json                                             |   26 +
+ tsconfig.json                                                  |   44 +-
+ 221 files changed, 20974 insertions(+), 86 deletions(-)
+ create mode 100644 .migration-backup/.gitignore
+ create mode 100644 .migration-backup/.replit
+ rename AGENTS.md => .migration-backup/AGENTS.md (100%)
+ rename CLAUDE.md => .migration-backup/CLAUDE.md (100%)
+ rename README.md => .migration-backup/README.md (100%)
+ rename {app => .migration-backup/app}/api/practice/route.ts (100%)
+ rename {app => .migration-backup/app}/api/tone/route.ts (100%)
+ rename {app => .migration-backup/app}/chat/page.tsx (100%)
+ rename {app => .migration-backup/app}/favicon.ico (100%)
+ rename {app => .migration-backup/app}/globals.css (100%)
+ rename {app => .migration-backup/app}/layout.tsx (100%)
+ rename {app => .migration-backup/app}/page.tsx (100%)
+ rename {app => .migration-backup/app}/practice/page.tsx (100%)
+ rename {app => .migration-backup/app}/tone/page.tsx (100%)
+ rename eslint.config.mjs => .migration-backup/eslint.config.mjs (100%)
+ rename next.config.ts => .migration-backup/next.config.ts (100%)
+ rename package-lock.json => .migration-backup/package-lock.json (100%)
+ create mode 100644 .migration-backup/package.json
+ rename postcss.config.mjs => .migration-backup/postcss.config.mjs (100%)
+ rename {public => .migration-backup/public}/file.svg (100%)
+ rename {public => .migration-backup/public}/globe.svg (100%)
+ rename {public => .migration-backup/public}/next.svg (100%)
+ rename {public => .migration-backup/public}/vercel.svg (100%)
+ rename {public => .migration-backup/public}/window.svg (100%)
+ create mode 100644 .migration-backup/tsconfig.json
+ create mode 100644 .npmrc
+ create mode 100644 .replit
+ create mode 100644 .replitignore
+ create mode 100644 artifacts/api-server/.replit-artifact/artifact.toml
+ create mode 100644 artifacts/api-server/build.mjs
+ create mode 100644 artifacts/api-server/package.json
+ create mode 100644 artifacts/api-server/src/app.ts
+ create mode 100644 artifacts/api-server/src/index.ts
+ create mode 100644 artifacts/api-server/src/lib/.gitkeep
+ create mode 100644 artifacts/api-server/src/lib/logger.ts
+ create mode 100644 artifacts/api-server/src/middlewares/.gitkeep
+ create mode 100644 artifacts/api-server/src/routes/health.ts
+ create mode 100644 artifacts/api-server/src/routes/index.ts
+ create mode 100644 artifacts/api-server/src/routes/practice.ts
+ create mode 100644 artifacts/api-server/src/routes/tone.ts
+ create mode 100644 artifacts/api-server/tsconfig.json
+ create mode 100644 artifacts/mockup-sandbox/.replit-artifact/artifact.toml
+ create mode 100644 artifacts/mockup-sandbox/components.json
+ create mode 100644 artifacts/mockup-sandbox/index.html
+ create mode 100644 artifacts/mockup-sandbox/mockupPreviewPlugin.ts
+ create mode 100644 artifacts/mockup-sandbox/package.json
+ create mode 100644 artifacts/mockup-sandbox/src/.generated/mockup-components.ts
+ create mode 100644 artifacts/mockup-sandbox/src/App.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/accordion.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/alert-dialog.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/alert.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/aspect-ratio.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/avatar.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/badge.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/breadcrumb.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/button-group.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/button.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/calendar.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/card.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/carousel.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/chart.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/checkbox.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/collapsible.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/command.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/context-menu.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/dialog.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/drawer.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/dropdown-menu.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/empty.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/field.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/form.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/hover-card.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/input-group.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/input-otp.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/input.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/item.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/kbd.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/label.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/menubar.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/navigation-menu.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/pagination.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/popover.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/progress.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/radio-group.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/resizable.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/scroll-area.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/select.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/separator.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/sheet.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/sidebar.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/skeleton.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/slider.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/sonner.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/spinner.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/switch.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/table.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/tabs.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/textarea.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/toast.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/toaster.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/toggle-group.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/toggle.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/components/ui/tooltip.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/hooks/use-mobile.tsx
+ create mode 100644 artifacts/mockup-sandbox/src/hooks/use-toast.ts
+ create mode 100644 artifacts/mockup-sandbox/src/index.css
+ create mode 100644 artifacts/mockup-sandbox/src/lib/utils.ts
+ create mode 100644 artifacts/mockup-sandbox/src/main.tsx
+ create mode 100644 artifacts/mockup-sandbox/tsconfig.json
+ create mode 100644 artifacts/mockup-sandbox/vite.config.ts
+ create mode 100644 artifacts/toneflow/.replit-artifact/artifact.toml
+ create mode 100644 artifacts/toneflow/components.json
+ create mode 100644 artifacts/toneflow/index.html
+ create mode 100644 artifacts/toneflow/package.json
+ create mode 100644 artifacts/toneflow/public/favicon.svg
+ create mode 100644 artifacts/toneflow/public/file.svg
+ create mode 100644 artifacts/toneflow/public/globe.svg
+ create mode 100644 artifacts/toneflow/public/next.svg
+ create mode 100644 artifacts/toneflow/public/opengraph.jpg
+ create mode 100644 artifacts/toneflow/public/robots.txt
+ create mode 100644 artifacts/toneflow/public/vercel.svg
+ create mode 100644 artifacts/toneflow/public/window.svg
+ create mode 100644 artifacts/toneflow/src/App.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/accordion.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/alert-dialog.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/alert.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/aspect-ratio.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/avatar.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/badge.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/breadcrumb.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/button-group.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/button.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/calendar.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/card.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/carousel.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/chart.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/checkbox.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/collapsible.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/command.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/context-menu.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/dialog.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/drawer.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/dropdown-menu.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/empty.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/field.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/form.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/hover-card.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/input-group.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/input-otp.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/input.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/item.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/kbd.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/label.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/menubar.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/navigation-menu.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/pagination.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/popover.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/progress.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/radio-group.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/resizable.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/scroll-area.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/select.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/separator.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/sheet.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/sidebar.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/skeleton.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/slider.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/sonner.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/spinner.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/switch.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/table.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/tabs.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/textarea.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/toast.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/toaster.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/toggle-group.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/toggle.tsx
+ create mode 100644 artifacts/toneflow/src/components/ui/tooltip.tsx
+ create mode 100644 artifacts/toneflow/src/hooks/use-mobile.tsx
+ create mode 100644 artifacts/toneflow/src/hooks/use-toast.ts
+ create mode 100644 artifacts/toneflow/src/index.css
+ create mode 100644 artifacts/toneflow/src/lib/utils.ts
+ create mode 100644 artifacts/toneflow/src/main.tsx
+ create mode 100644 artifacts/toneflow/src/pages/chat.tsx
+ create mode 100644 artifacts/toneflow/src/pages/home.tsx
+ create mode 100644 artifacts/toneflow/src/pages/not-found.tsx
+ create mode 100644 artifacts/toneflow/src/pages/practice.tsx
+ create mode 100644 artifacts/toneflow/src/pages/tone.tsx
+ create mode 100644 artifacts/toneflow/tsconfig.json
+ create mode 100644 artifacts/toneflow/vite.config.ts
+ create mode 100644 lib/api-client-react/package.json
+ create mode 100644 lib/api-client-react/src/custom-fetch.ts
+ create mode 100644 lib/api-client-react/src/generated/api.schemas.ts
+ create mode 100644 lib/api-client-react/src/generated/api.ts
+ create mode 100644 lib/api-client-react/src/index.ts
+ create mode 100644 lib/api-client-react/tsconfig.json
+ create mode 100644 lib/api-spec/openapi.yaml
+ create mode 100644 lib/api-spec/orval.config.ts
+ create mode 100644 lib/api-spec/package.json
+ create mode 100644 lib/api-zod/package.json
+ create mode 100644 lib/api-zod/src/generated/api.ts
+ create mode 100644 lib/api-zod/src/generated/types/healthStatus.ts
+ create mode 100644 lib/api-zod/src/generated/types/index.ts
+ create mode 100644 lib/api-zod/src/index.ts
+ create mode 100644 lib/api-zod/tsconfig.json
+ create mode 100644 lib/db/drizzle.config.ts
+ create mode 100644 lib/db/package.json
+ create mode 100644 lib/db/src/index.ts
+ create mode 100644 lib/db/src/schema/index.ts
+ create mode 100644 lib/db/tsconfig.json
+ create mode 100644 pnpm-lock.yaml
+ create mode 100644 pnpm-workspace.yaml
+ create mode 100644 replit.md
+ create mode 100644 scripts/package.json
+ create mode 100644 scripts/post-merge.sh
+ create mode 100644 scripts/src/hello.ts
+ create mode 100644 scripts/tsconfig.json
+ create mode 100644 tsconfig.base.json
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air frontend % npm run dev
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "strict-peer-dependencies". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm error Missing script: "dev"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: /Users/sreshtakotti/.npm/_logs/2026-06-26T23_16_56_009Z-debug-0.log
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air frontend % 
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air frontend % npm run dev
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "strict-peer-dependencies". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm error Missing script: "dev"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: /Users/sreshtakotti/.npm/_logs/2026-06-26T23_17_20_455Z-debug-0.log
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air frontend % 
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air frontend % 
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air frontend % cd artifacts/toneflow
+npm install
+npm run dev
+npm error code EUNSUPPORTEDPROTOCOL
+npm error Unsupported URL Type "catalog:": catalog:
+npm error A complete log of this run can be found in: /Users/sreshtakotti/.npm/_logs/2026-06-26T23_20_23_729Z-debug-0.log
+
+> @workspace/toneflow@0.0.0 dev
+> vite --config vite.config.ts --host 0.0.0.0
+
+sh: vite: command not found
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air toneflow % cd artifacts/toneflow
+cd: no such file or directory: artifacts/toneflow
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air toneflow % npm install
+npm error code EUNSUPPORTEDPROTOCOL
+npm error Unsupported URL Type "catalog:": catalog:
+npm error A complete log of this run can be found in: /Users/sreshtakotti/.npm/_logs/2026-06-26T23_20_39_015Z-debug-0.log
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air toneflow % npm run dev
+
+> @workspace/toneflow@0.0.0 dev
+> vite --config vite.config.ts --host 0.0.0.0
+
+sh: vite: command not found
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air toneflow % cd ..
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air artifacts % cd artifacts/toneflow
+cd: no such file or directory: artifacts/toneflow
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air artifacts % npm install
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "strict-peer-dependencies". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> workspace@0.0.0 preinstall
+> sh -c 'rm -f package-lock.json yarn.lock; case "$npm_config_user_agent" in pnpm/*) ;; *) echo "Use pnpm instead" >&2; exit 1 ;; esac'
+
+Use pnpm instead
+npm error code 1
+npm error path /Users/sreshtakotti/Documents/BetterMind Project/frontend
+npm error command failed
+npm error command sh -c sh -c 'rm -f package-lock.json yarn.lock; case "$npm_config_user_agent" in pnpm/*) ;; *) echo "Use pnpm instead" >&2; exit 1 ;; esac'
+npm error A complete log of this run can be found in: /Users/sreshtakotti/.npm/_logs/2026-06-26T23_22_07_509Z-debug-0.log
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air artifacts % npm run dev
+npm warn Unknown project config "auto-install-peers". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "strict-peer-dependencies". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm error Missing script: "dev"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: /Users/sreshtakotti/.npm/_logs/2026-06-26T23_22_15_379Z-debug-0.log
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air artifacts % 
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air artifacts % cd toneflow
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air toneflow % npm install
+npm error code EUNSUPPORTEDPROTOCOL
+npm error Unsupported URL Type "catalog:": catalog:
+npm error A complete log of this run can be found in: /Users/sreshtakotti/.npm/_logs/2026-06-26T23_23_30_155Z-debug-0.log
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air toneflow % npm run dev
+
+> @workspace/toneflow@0.0.0 dev
+> vite --config vite.config.ts --host 0.0.0.0
+
+sh: vite: command not found
+(.venv) (base) sreshtakotti@Sreshtas-MacBook-Air toneflow % 
