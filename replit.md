@@ -1,36 +1,41 @@
-# [Project name]
+# Toneflow
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+An app designed to help autistic people navigate social communication — understand message tone, practice real conversations, and feel more confident in social situations.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
+- `pnpm --filter @workspace/toneflow run dev` — run the frontend (port 25639)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Required env: `GROQ_API_KEY` — Groq AI API key (get free at https://console.groq.com)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite (Tailwind v4, wouter routing)
+- API: Express 5 + Groq SDK
+- No database (stateless AI responses)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/toneflow/src/pages/` — page components (home, tone, practice, chat)
+- `artifacts/toneflow/src/App.tsx` — routing
+- `artifacts/api-server/src/routes/tone.ts` — tone analysis endpoint
+- `artifacts/api-server/src/routes/practice.ts` — conversation practice endpoint
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- No database needed — all AI interactions are stateless (Groq API handles context per request)
+- API routes proxy Groq calls server-side to keep the API key secret
+- Wouter used for client-side routing (already in scaffold, lightweight)
+- Next.js API routes converted 1:1 to Express routes
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Check a Message** (`/tone`) — paste any message, get tone label + literal meaning + nuances
+- **Practice a Conversation** (`/practice`) — pick a scenario, chat with AI playing the other person, get gentle feedback notes
+- **Help & FAQ** (`/chat`) — static FAQ page about the app
 
 ## User preferences
 
@@ -38,7 +43,8 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `GROQ_API_KEY` must be set as a Replit Secret or the API routes return 500
+- Replit apps run via workflows, not root-level `pnpm dev`
 
 ## Pointers
 
