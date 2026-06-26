@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Toneflow"
+version = "1.0.0"
+id = "artifacts/toneflow"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25639
+
+[services.development]
+run = "pnpm --filter @workspace/toneflow run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/toneflow", "run", "build" ]
+publicDir = "artifacts/toneflow/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25639"
+BASE_PATH = "/"
