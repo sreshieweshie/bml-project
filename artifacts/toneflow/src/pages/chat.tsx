@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { ArrowLeft, ChevronDown } from "lucide-react";
 
 const FAQS = [
   {
@@ -23,41 +24,51 @@ const FAQS = [
   },
   {
     q: "Is my data private?",
-    a: "Messages you enter are sent to the AI to generate a response and are not stored by Toneflow. However, they are processed by the AI provider (Groq). Avoid entering sensitive personal information.",
+    a: "Messages you enter are sent to the AI to generate a response and are not stored by Toneflow. However, they are processed by the AI provider. Avoid entering sensitive personal information.",
   },
 ];
 
 export default function ChatPage() {
   return (
-    <main className="min-h-screen px-6 py-12 bg-gradient-to-b from-sky-50 via-purple-50 to-pink-50">
-      <div className="w-full max-w-lg mx-auto flex flex-col">
+    <main className="min-h-[100dvh] px-6 py-12 bg-background relative overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.02] pointer-events-none mix-blend-overlay" style={{ backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')" }}></div>
+      
+      <div className="w-full max-w-lg mx-auto flex flex-col relative z-10">
 
-        <Link href="/" className="text-sm text-zinc-400 hover:text-zinc-600 transition mb-8 w-fit">
-          ← Back
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10 w-fit font-medium">
+          <ArrowLeft className="w-4 h-4" /> Back to home
         </Link>
 
-        <h1 className="text-3xl font-semibold text-zinc-900 tracking-tight">
+        <h1 className="text-4xl font-medium text-foreground tracking-tight mb-3">
           Help & FAQ
         </h1>
-        <p className="mt-2 text-zinc-500 text-sm">
-          Common questions about Toneflow.
+        <p className="text-muted-foreground text-base mb-10">
+          Learn how Toneflow works and how it can help you.
         </p>
 
-        <div className="mt-8 flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           {FAQS.map((faq, i) => (
-            <div
+            <details
               key={i}
-              className="bg-white/70 backdrop-blur border border-white rounded-2xl p-5 shadow-sm"
+              className="group bg-card border border-border rounded-2xl shadow-sm [&_summary::-webkit-details-marker]:hidden"
             >
-              <p className="text-zinc-800 text-sm font-semibold mb-2">{faq.q}</p>
-              <p className="text-zinc-600 text-sm leading-relaxed">{faq.a}</p>
-            </div>
+              <summary className="flex items-center justify-between cursor-pointer p-6 font-medium text-foreground text-base">
+                {faq.q}
+                <span className="ml-4 shrink-0 transition-transform duration-300 group-open:-rotate-180 bg-muted/50 p-1.5 rounded-full">
+                  <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                </span>
+              </summary>
+              <div className="px-6 pb-6 pt-0 text-muted-foreground leading-relaxed text-base">
+                <div className="h-px w-full bg-border mb-4"></div>
+                {faq.a}
+              </div>
+            </details>
           ))}
         </div>
 
-        <div className="mt-8 bg-white/70 backdrop-blur border border-white rounded-2xl p-5 shadow-sm">
-          <p className="text-zinc-800 text-sm font-semibold mb-1">Still have questions?</p>
-          <p className="text-zinc-500 text-sm">
+        <div className="mt-8 bg-primary/5 border border-primary/10 rounded-3xl p-8 text-center">
+          <p className="text-foreground text-base font-medium mb-2">Still have questions?</p>
+          <p className="text-muted-foreground text-sm">
             This app is a work in progress. More features and improvements are coming.
           </p>
         </div>
