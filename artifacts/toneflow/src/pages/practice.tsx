@@ -229,11 +229,11 @@ export default function PracticePage() {
           })}
 
           {loading && (
-            <div className="flex justify-start pl-12 animate-pulse">
+            <div className="flex justify-start pl-12">
               <div className="bg-white/80 border-2 border-white rounded-[2rem] rounded-bl-md px-6 py-4 text-sm text-[#20b2aa] flex gap-1.5 items-center shadow-sm">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#48d1cc]"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#48d1cc] delay-150"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#48d1cc] delay-300"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#48d1cc] animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#48d1cc] animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#48d1cc] animate-bounce" style={{ animationDelay: '300ms' }}></span>
               </div>
             </div>
           )}

@@ -30,20 +30,20 @@ const FAQS = [
 
 export default function ChatPage() {
   return (
-    <main className="min-h-[100dvh] px-6 py-12 bg-gradient-to-br from-[#fffacd] to-[#ffe4e1] relative overflow-hidden">
+    <main className="min-h-[100dvh] px-6 py-12 bg-gradient-to-br from-[#fff0f5] to-[#fef3c7] relative overflow-hidden">
       <div className="absolute inset-0 bg-white/30 backdrop-blur-[1px] pointer-events-none" />
-      <div className="absolute top-[10%] left-[-5%] w-[40%] h-[40%] bg-[#ffebcd] rounded-full mix-blend-multiply filter blur-[100px] opacity-50 animate-pulse" />
+      <div className="absolute top-[10%] left-[-5%] w-[40%] h-[40%] bg-[#fde68a] rounded-full mix-blend-multiply filter blur-[100px] opacity-30 animate-pulse" />
       
       <div className="w-full max-w-xl mx-auto flex flex-col relative z-10">
 
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-[#daa520] hover:text-[#b8860b] transition-colors mb-10 w-fit font-bold bg-white/60 px-4 py-2 rounded-full border border-white shadow-sm">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-[#e88fa0] hover:text-[#d4708a] transition-colors mb-10 w-fit font-bold bg-white/60 px-4 py-2 rounded-full border border-white shadow-sm">
           <ArrowLeft className="w-4 h-4" /> Back to home
         </Link>
 
-        <h1 className="text-5xl font-semibold text-[#daa520] tracking-tight mb-4">
+        <h1 className="text-5xl font-semibold text-[#f0a0b0] tracking-tight mb-4">
           Help & FAQ
         </h1>
-        <p className="text-[#c19a4b] text-lg font-medium mb-10 max-w-sm">
+        <p className="text-[#d4a0b0] text-lg font-medium mb-10 max-w-sm">
           Learn how Toneflow works and how it can gently help you navigate your day.
         </p>
 
@@ -51,28 +51,28 @@ export default function ChatPage() {
           {FAQS.map((faq, i) => (
             <details
               key={i}
-              className="group bg-white/80 backdrop-blur-sm border-2 border-white rounded-[2rem] shadow-[0_8px_30px_-4px_rgba(255,215,0,0.15)] [&_summary::-webkit-details-marker]:hidden hover:shadow-[0_8px_30px_-4px_rgba(255,215,0,0.25)] transition-shadow duration-300"
+              className="group bg-white/80 backdrop-blur-sm border-2 border-white rounded-[2rem] shadow-[0_8px_30px_-4px_rgba(255,182,193,0.2)] [&_summary::-webkit-details-marker]:hidden hover:shadow-[0_8px_30px_-4px_rgba(255,182,193,0.35)] transition-shadow duration-300"
             >
-              <summary className="flex items-center justify-between cursor-pointer p-7 font-semibold text-[#b8860b] text-lg outline-none">
+              <summary className="flex items-center justify-between cursor-pointer p-7 font-semibold text-[#e08898] text-lg outline-none">
                 {faq.q}
-                <span className="ml-4 shrink-0 transition-transform duration-500 group-open:-rotate-180 bg-[#fff8dc] p-2.5 rounded-full border border-white shadow-sm text-[#daa520]">
+                <span className="ml-4 shrink-0 transition-transform duration-500 group-open:-rotate-180 bg-[#fff0f5] p-2.5 rounded-full border border-white shadow-sm text-[#f0a0b0]">
                   <ChevronDown className="w-5 h-5" />
                 </span>
               </summary>
-              <div className="px-7 pb-7 pt-0 text-[#c19a4b] leading-relaxed text-lg font-medium">
-                <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#eee8aa] to-transparent mb-5 opacity-50"></div>
+              <div className="px-7 pb-7 pt-0 text-[#c490a0] leading-relaxed text-lg font-medium">
+                <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#ffd6e0] to-transparent mb-5 opacity-50"></div>
                 {faq.a}
               </div>
             </details>
           ))}
         </div>
 
-        <div className="mt-12 bg-white/70 backdrop-blur-sm border-2 border-white shadow-[0_8px_30px_-4px_rgba(255,215,0,0.2)] rounded-[2.5rem] p-10 text-center flex flex-col items-center">
-          <div className="w-16 h-16 bg-[#fff8dc] rounded-full flex items-center justify-center mb-4 border-2 border-white shadow-sm">
-            <Smile className="w-8 h-8 text-[#daa520]" />
+        <div className="mt-12 bg-white/70 backdrop-blur-sm border-2 border-white shadow-[0_8px_30px_-4px_rgba(255,182,193,0.25)] rounded-[2.5rem] p-10 text-center flex flex-col items-center">
+          <div className="w-16 h-16 bg-[#fff0f5] rounded-full flex items-center justify-center mb-4 border-2 border-white shadow-sm">
+            <Smile className="w-8 h-8 text-[#f0a0b0]" />
           </div>
-          <p className="text-[#b8860b] text-2xl font-semibold mb-3 font-display">Still have questions?</p>
-          <p className="text-[#c19a4b] text-lg font-medium">
+          <p className="text-[#e08898] text-2xl font-semibold mb-3 font-display">Still have questions?</p>
+          <p className="text-[#c490a0] text-lg font-medium">
             This app is a work in progress. More gentle features and colorful improvements are coming soon.
           </p>
         </div>

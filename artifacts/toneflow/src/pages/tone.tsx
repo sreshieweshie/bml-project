@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, Loader2, Info, Lightbulb, AlertTriangle, MessageSquareText } from "lucide-react";
