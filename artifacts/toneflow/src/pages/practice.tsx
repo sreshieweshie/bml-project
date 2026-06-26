@@ -104,29 +104,31 @@ export default function PracticePage() {
 
   if (!started) {
     return (
-      <main className="min-h-[100dvh] px-6 py-12 bg-background relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.02] pointer-events-none mix-blend-overlay" style={{ backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')" }}></div>
+      <main className="min-h-[100dvh] px-6 py-12 bg-gradient-to-br from-[#e0f7fa] to-[#e6ffe6] relative overflow-hidden">
+        <div className="absolute inset-0 bg-white/30 backdrop-blur-[1px] pointer-events-none" />
+        <div className="absolute bottom-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#98fb98] rounded-full mix-blend-multiply filter blur-[120px] opacity-30 animate-pulse" />
+
         <div className="w-full max-w-lg mx-auto flex flex-col relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10 w-fit font-medium">
+          <Link href="/" className="inline-flex items-center gap-2 text-sm text-[#20b2aa] hover:text-[#008b8b] transition-colors mb-10 w-fit font-bold bg-white/50 px-4 py-2 rounded-full border border-white/60 shadow-sm">
             <ArrowLeft className="w-4 h-4" /> Back to home
           </Link>
 
-          <h1 className="text-4xl font-medium text-foreground tracking-tight mb-3">
+          <h1 className="text-5xl font-semibold text-[#20b2aa] tracking-tight mb-4">
             Practice a Conversation
           </h1>
-          <p className="text-muted-foreground text-base max-w-sm mb-10">
+          <p className="text-[#5f9ea0] text-lg font-medium max-w-sm mb-10">
             Choose a scenario to roleplay. The AI acts as the other person and gives you gentle feedback.
           </p>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {SCENARIOS.map((s) => (
               <button
                 key={s}
                 onClick={() => setScenario(s)}
-                className={`w-full text-left rounded-2xl px-5 py-4 text-base font-medium shadow-sm transition-all duration-300 border ${
+                className={`w-full text-left rounded-[2rem] px-6 py-5 text-lg font-medium shadow-sm transition-all duration-300 border-2 ${
                   scenario === s 
-                    ? "bg-chart-2 text-primary-foreground border-chart-2 shadow-md scale-[1.01]" 
-                    : "bg-card text-foreground border-border hover:border-chart-2/30 hover:bg-accent/20"
+                    ? "bg-[#20b2aa] text-white border-[#20b2aa] shadow-[0_8px_20px_-4px_rgba(32,178,170,0.5)] scale-[1.02]" 
+                    : "bg-white/80 text-[#3cb371] border-white hover:border-[#b0e0e6] hover:shadow-md hover:-translate-y-0.5"
                 }`}
               >
                 {s}
@@ -135,20 +137,20 @@ export default function PracticePage() {
 
             <button
               onClick={() => setScenario("custom")}
-              className={`w-full text-left rounded-2xl px-5 py-4 text-base font-medium shadow-sm transition-all duration-300 border flex items-center gap-3 ${
+              className={`w-full text-left rounded-[2rem] px-6 py-5 text-lg font-medium shadow-sm transition-all duration-300 border-2 flex items-center gap-3 mt-2 ${
                 scenario === "custom" 
-                  ? "bg-chart-2 text-primary-foreground border-chart-2 shadow-md scale-[1.01]" 
-                  : "bg-card text-foreground border-border hover:border-chart-2/30 hover:bg-accent/20"
+                  ? "bg-[#20b2aa] text-white border-[#20b2aa] shadow-[0_8px_20px_-4px_rgba(32,178,170,0.5)] scale-[1.02]" 
+                  : "bg-white/80 text-[#3cb371] border-white hover:border-[#b0e0e6] hover:shadow-md hover:-translate-y-0.5"
               }`}
             >
-              <Sparkles className="w-5 h-5" /> Write my own scenario
+              <Sparkles className="w-6 h-6" /> Write my own scenario
             </button>
           </div>
 
           {scenario === "custom" && (
-            <div className="mt-4 animate-in slide-in-from-top-2 fade-in duration-300">
+            <div className="mt-5 animate-in slide-in-from-top-4 fade-in duration-500">
               <input
-                className="w-full rounded-2xl bg-card border border-border text-foreground placeholder:text-muted-foreground text-base p-5 focus:outline-none focus:ring-2 focus:ring-chart-2/40 focus:border-chart-2/40 transition-all duration-300"
+                className="w-full rounded-[2rem] bg-white border-2 border-white text-[#20b2aa] placeholder:text-[#a8d8d8] text-lg font-medium p-6 shadow-sm focus:outline-none focus:ring-4 focus:ring-[#e0f7fa] focus:border-[#20b2aa] transition-all duration-300"
                 placeholder="E.g. 'Returning an item at a store'"
                 value={customScenario}
                 onChange={(e) => setCustomScenario(e.target.value)}
@@ -156,14 +158,14 @@ export default function PracticePage() {
             </div>
           )}
 
-          <div className="mt-10 h-16">
+          <div className="mt-12 h-20">
             {scenario && (
               <button
                 onClick={startScenario}
                 disabled={scenario === "custom" && !customScenario.trim()}
-                className="w-full rounded-2xl py-4 font-medium text-primary-foreground bg-chart-2 shadow-sm transition-all duration-300 hover:bg-chart-2/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 animate-in slide-in-from-bottom-4 fade-in"
+                className="w-full rounded-full py-5 font-bold text-white text-lg bg-[#20b2aa] shadow-[0_8px_30px_-4px_rgba(32,178,170,0.4)] transition-all duration-300 hover:bg-[#008b8b] hover:-translate-y-1 disabled:opacity-50 disabled:hover:translate-y-0 disabled:cursor-not-allowed flex items-center justify-center gap-3 animate-in slide-in-from-bottom-8 fade-in"
               >
-                Start Practice <ArrowLeft className="w-4 h-4 rotate-180" />
+                Start Practice <ArrowLeft className="w-5 h-5 rotate-180" />
               </button>
             )}
           </div>
@@ -173,27 +175,28 @@ export default function PracticePage() {
   }
 
   return (
-    <main className="min-h-[100dvh] px-4 md:px-6 py-6 md:py-12 bg-background relative flex flex-col">
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none mix-blend-overlay" style={{ backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')" }}></div>
+    <main className="min-h-[100dvh] px-4 md:px-6 py-6 md:py-12 bg-gradient-to-br from-[#e0f7fa] to-[#e6ffe6] relative flex flex-col">
+      <div className="absolute inset-0 bg-white/30 backdrop-blur-[1px] pointer-events-none" />
+      
       <div className="w-full max-w-2xl mx-auto flex flex-col h-full flex-1 relative z-10">
 
-        <div className="flex items-center justify-between mb-8 pb-6 border-b border-border">
+        <div className="flex items-center justify-between mb-8 pb-6 border-b-2 border-white/50">
           <div>
-            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold mb-1">Scenario</p>
-            <p className="text-foreground text-base font-medium">{activeScenario}</p>
+            <p className="text-sm text-[#48d1cc] uppercase tracking-widest font-bold mb-1.5">Scenario</p>
+            <p className="text-[#008080] text-xl font-semibold font-display">{activeScenario}</p>
           </div>
-          <button onClick={restart} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors px-4 py-2 rounded-lg hover:bg-muted/50">
+          <button onClick={restart} className="text-base font-bold text-[#5f9ea0] hover:text-[#008b8b] transition-colors px-5 py-2.5 rounded-full hover:bg-white/50 border border-transparent hover:border-white shadow-sm">
             End session
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto flex flex-col gap-6 mb-6 pb-4">
+        <div className="flex-1 overflow-y-auto flex flex-col gap-8 mb-6 pb-4 pr-2">
           {messages.map((msg, i) => {
             if (msg.role === "user") {
               return (
-                <div key={i} className="flex justify-end animate-in slide-in-from-right-4 fade-in duration-300">
-                  <div className="max-w-[85%] flex flex-col items-end gap-1">
-                    <div className="bg-chart-2 text-primary-foreground rounded-2xl rounded-br-sm px-5 py-3.5 text-base shadow-sm">
+                <div key={i} className="flex justify-end animate-in slide-in-from-right-8 fade-in duration-500">
+                  <div className="max-w-[80%] flex flex-col items-end gap-1">
+                    <div className="bg-[#20b2aa] text-white rounded-[2rem] rounded-br-md px-6 py-4 text-lg font-medium shadow-[0_4px_15px_-3px_rgba(32,178,170,0.3)] border border-[#48d1cc]">
                       {msg.content}
                     </div>
                   </div>
@@ -202,21 +205,21 @@ export default function PracticePage() {
             }
             const { reply, note } = splitReplyAndNote(msg.content);
             return (
-              <div key={i} className="flex flex-col gap-3 animate-in slide-in-from-left-4 fade-in duration-300">
+              <div key={i} className="flex flex-col gap-4 animate-in slide-in-from-left-8 fade-in duration-500">
                 <div className="flex justify-start">
-                  <div className="max-w-[85%] flex items-end gap-2">
-                    <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center shrink-0 mb-1">
-                      <Bot className="w-4 h-4 text-accent-foreground" />
+                  <div className="max-w-[85%] flex items-end gap-3">
+                    <div className="w-10 h-10 rounded-full bg-[#e0f7fa] border-2 border-white flex items-center justify-center shrink-0 mb-1 shadow-sm">
+                      <Bot className="w-5 h-5 text-[#20b2aa]" />
                     </div>
-                    <div className="bg-card border border-border text-foreground rounded-2xl rounded-bl-sm px-5 py-3.5 text-base shadow-sm">
+                    <div className="bg-white text-[#008b8b] border-2 border-white rounded-[2rem] rounded-bl-md px-6 py-4 text-lg font-medium shadow-sm">
                       {reply}
                     </div>
                   </div>
                 </div>
                 {note && (
-                  <div className="flex justify-start pl-10">
-                    <div className="bg-accent/30 border border-accent rounded-xl px-4 py-3 text-sm text-accent-foreground leading-relaxed max-w-[80%] flex items-start gap-2">
-                      <Sparkles className="w-4 h-4 mt-0.5 shrink-0" />
+                  <div className="flex justify-start pl-12 animate-in fade-in zoom-in duration-700 delay-300 fill-mode-both">
+                    <div className="bg-[#f0ffff] border-2 border-[#afeeee] rounded-[1.5rem] px-5 py-4 text-base font-medium text-[#5f9ea0] leading-relaxed max-w-[85%] flex items-start gap-3 shadow-[0_4px_15px_-3px_rgba(175,238,238,0.3)]">
+                      <Sparkles className="w-5 h-5 mt-0.5 shrink-0 text-[#40e0d0]" />
                       <span>{note}</span>
                     </div>
                   </div>
@@ -226,17 +229,17 @@ export default function PracticePage() {
           })}
 
           {loading && (
-            <div className="flex justify-start pl-10 animate-pulse">
-              <div className="bg-card border border-border rounded-2xl rounded-bl-sm px-5 py-3 text-sm text-muted-foreground flex gap-1 items-center">
-                <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50"></span>
-                <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50"></span>
-                <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50"></span>
+            <div className="flex justify-start pl-12 animate-pulse">
+              <div className="bg-white/80 border-2 border-white rounded-[2rem] rounded-bl-md px-6 py-4 text-sm text-[#20b2aa] flex gap-1.5 items-center shadow-sm">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#48d1cc]"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#48d1cc] delay-150"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#48d1cc] delay-300"></span>
               </div>
             </div>
           )}
 
           {error && (
-            <div className="rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm px-4 py-3 text-center mx-10">
+            <div className="rounded-[1.5rem] bg-[#ffe4e1] border-2 border-[#ffb6c1] text-[#cd5c5c] text-base font-medium px-5 py-4 text-center mx-10 shadow-sm">
               {error}
             </div>
           )}
@@ -244,9 +247,9 @@ export default function PracticePage() {
           <div ref={bottomRef} />
         </div>
 
-        <div className="bg-card border border-border rounded-3xl p-3 shadow-sm sticky bottom-6 mx-auto w-full flex gap-3 items-end transition-all focus-within:ring-2 focus-within:ring-chart-2/40 focus-within:border-chart-2/40">
+        <div className="bg-white border-2 border-white rounded-full p-2.5 shadow-[0_8px_30px_-4px_rgba(32,178,170,0.2)] sticky bottom-6 mx-auto w-full flex gap-3 items-end transition-all focus-within:ring-4 focus-within:ring-[#e0f7fa] focus-within:border-[#20b2aa]">
           <textarea
-            className="flex-1 resize-none bg-transparent border-none text-foreground placeholder:text-muted-foreground text-base p-3 focus:outline-none min-h-[52px] max-h-32"
+            className="flex-1 resize-none bg-transparent border-none text-[#008b8b] placeholder:text-[#a8d8d8] text-lg font-medium px-5 py-3 focus:outline-none min-h-[56px] max-h-32 rounded-3xl"
             rows={1}
             placeholder="Type your reply…"
             value={input}
@@ -265,9 +268,9 @@ export default function PracticePage() {
           <button
             onClick={sendMessage}
             disabled={loading || !input.trim()}
-            className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 bg-chart-2 text-primary-foreground shadow-sm transition-all hover:bg-chart-2/90 disabled:opacity-50 disabled:cursor-not-allowed mb-0.5"
+            className="w-14 h-14 rounded-full flex items-center justify-center shrink-0 bg-[#20b2aa] text-white shadow-md transition-all hover:bg-[#008b8b] hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed"
           >
-            <Send className="w-5 h-5" />
+            <Send className="w-6 h-6" />
           </button>
         </div>
 

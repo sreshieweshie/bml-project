@@ -1,10 +1,10 @@
 import { Link } from "wouter";
-import { ArrowLeft, ChevronDown } from "lucide-react";
+import { ArrowLeft, ChevronDown, Smile } from "lucide-react";
 
 const FAQS = [
   {
     q: "What is Toneflow?",
-    a: "Toneflow is an app designed to help autistic people navigate social communication. You can use it to understand the tone and meaning of messages you receive, or practice real conversations in a safe space.",
+    a: "Toneflow is a gentle app designed to help autistic people navigate social communication. You can use it to understand the tone and meaning of messages you receive, or practice real conversations in a safe, colorful space.",
   },
   {
     q: "How does 'Check a Message' work?",
@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: "What is 'Practice a Conversation'?",
-    a: "You pick a real-life scenario, like ordering food or meeting someone new, and have a back-and-forth conversation with the AI playing the other person. After each exchange, you get a short note explaining what went well or what to be aware of.",
+    a: "You pick a real-life scenario, like ordering food or meeting someone new, and have a back-and-forth conversation with the AI playing the other person. After each exchange, you get a short, soft note explaining what went well or what to be aware of.",
   },
   {
     q: "Is this a replacement for therapy or professional support?",
@@ -30,46 +30,50 @@ const FAQS = [
 
 export default function ChatPage() {
   return (
-    <main className="min-h-[100dvh] px-6 py-12 bg-background relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none mix-blend-overlay" style={{ backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')" }}></div>
+    <main className="min-h-[100dvh] px-6 py-12 bg-gradient-to-br from-[#fffacd] to-[#ffe4e1] relative overflow-hidden">
+      <div className="absolute inset-0 bg-white/30 backdrop-blur-[1px] pointer-events-none" />
+      <div className="absolute top-[10%] left-[-5%] w-[40%] h-[40%] bg-[#ffebcd] rounded-full mix-blend-multiply filter blur-[100px] opacity-50 animate-pulse" />
       
-      <div className="w-full max-w-lg mx-auto flex flex-col relative z-10">
+      <div className="w-full max-w-xl mx-auto flex flex-col relative z-10">
 
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10 w-fit font-medium">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-[#daa520] hover:text-[#b8860b] transition-colors mb-10 w-fit font-bold bg-white/60 px-4 py-2 rounded-full border border-white shadow-sm">
           <ArrowLeft className="w-4 h-4" /> Back to home
         </Link>
 
-        <h1 className="text-4xl font-medium text-foreground tracking-tight mb-3">
+        <h1 className="text-5xl font-semibold text-[#daa520] tracking-tight mb-4">
           Help & FAQ
         </h1>
-        <p className="text-muted-foreground text-base mb-10">
-          Learn how Toneflow works and how it can help you.
+        <p className="text-[#c19a4b] text-lg font-medium mb-10 max-w-sm">
+          Learn how Toneflow works and how it can gently help you navigate your day.
         </p>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           {FAQS.map((faq, i) => (
             <details
               key={i}
-              className="group bg-card border border-border rounded-2xl shadow-sm [&_summary::-webkit-details-marker]:hidden"
+              className="group bg-white/80 backdrop-blur-sm border-2 border-white rounded-[2rem] shadow-[0_8px_30px_-4px_rgba(255,215,0,0.15)] [&_summary::-webkit-details-marker]:hidden hover:shadow-[0_8px_30px_-4px_rgba(255,215,0,0.25)] transition-shadow duration-300"
             >
-              <summary className="flex items-center justify-between cursor-pointer p-6 font-medium text-foreground text-base">
+              <summary className="flex items-center justify-between cursor-pointer p-7 font-semibold text-[#b8860b] text-lg outline-none">
                 {faq.q}
-                <span className="ml-4 shrink-0 transition-transform duration-300 group-open:-rotate-180 bg-muted/50 p-1.5 rounded-full">
-                  <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                <span className="ml-4 shrink-0 transition-transform duration-500 group-open:-rotate-180 bg-[#fff8dc] p-2.5 rounded-full border border-white shadow-sm text-[#daa520]">
+                  <ChevronDown className="w-5 h-5" />
                 </span>
               </summary>
-              <div className="px-6 pb-6 pt-0 text-muted-foreground leading-relaxed text-base">
-                <div className="h-px w-full bg-border mb-4"></div>
+              <div className="px-7 pb-7 pt-0 text-[#c19a4b] leading-relaxed text-lg font-medium">
+                <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#eee8aa] to-transparent mb-5 opacity-50"></div>
                 {faq.a}
               </div>
             </details>
           ))}
         </div>
 
-        <div className="mt-8 bg-primary/5 border border-primary/10 rounded-3xl p-8 text-center">
-          <p className="text-foreground text-base font-medium mb-2">Still have questions?</p>
-          <p className="text-muted-foreground text-sm">
-            This app is a work in progress. More features and improvements are coming.
+        <div className="mt-12 bg-white/70 backdrop-blur-sm border-2 border-white shadow-[0_8px_30px_-4px_rgba(255,215,0,0.2)] rounded-[2.5rem] p-10 text-center flex flex-col items-center">
+          <div className="w-16 h-16 bg-[#fff8dc] rounded-full flex items-center justify-center mb-4 border-2 border-white shadow-sm">
+            <Smile className="w-8 h-8 text-[#daa520]" />
+          </div>
+          <p className="text-[#b8860b] text-2xl font-semibold mb-3 font-display">Still have questions?</p>
+          <p className="text-[#c19a4b] text-lg font-medium">
+            This app is a work in progress. More gentle features and colorful improvements are coming soon.
           </p>
         </div>
 
