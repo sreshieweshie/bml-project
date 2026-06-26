@@ -1,0 +1,66 @@
+Skip to content
+Settings
+@sreshieweshie
+Sreshta K (sreshieweshie)settings
+Your personal account
+
+Access
+Code, planning, and automation
+Security
+Integrations
+Archives
+Code security
+Security and analysis features help keep your repositories secure and updated. By enabling these features, you're granting us permission to perform read-only analysis on your repositories.
+
+User
+Security and analysis features help keep you secure and updated, wherever you are.
+Push protection for yourself
+Block commits that contain supported secrets across all public repositories on GitHub.
+
+Repositories
+Security and analysis features help keep your repositories secure and updated.
+Private vulnerability reporting
+Allow your community to privately report potential security vulnerabilities to maintainers and repository owners. Learn more about private vulnerability reporting.
+
+
+Automatically enable for new public repositories
+Dependency graph
+Understand your dependencies.
+
+
+Automatically enable for new repositories
+Dependabot
+Keep your dependencies secure and up-to-date. Learn more about Dependabot.
+
+Dependabot alerts
+Receive alerts for vulnerabilities that affect your dependencies and manually generate Dependabot pull requests to resolve these vulnerabilities. Configure alert notifications.
+
+
+Automatically enable for new repositories
+Dependabot security updates
+Enabling this option will result in Dependabot automatically attempting to open pull requests to resolve every open Dependabot alert with an available patch.
+
+
+Automatically enable for new repositories
+Grouped security updates
+Groups all available updates that resolve a Dependabot alert into one pull request (per package manager and directory of requirement manifests). This option may be overridden by group rules specified in dependabot.yml - Learn how to group updates.
+
+
+Automatically enable for new repositories
+Dependabot on self-hosted runners
+Run Dependabot security and version updates on self-hosted Actions runners.
+
+
+Automatically enable for new repositories
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information
