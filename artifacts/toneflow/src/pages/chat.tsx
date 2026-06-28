@@ -73,7 +73,7 @@ export default function ChatPage() {
           </div>
           <p className="text-[#e08898] text-2xl font-semibold mb-3 font-display">Still have questions?</p>
           <p className="text-[#c490a0] text-lg font-medium">
-            This app is a work in progress. More gentle features and colorful improvements are coming soon.
+            More features and improvements are coming soon. Thanks for using Toneflow!
           </p>
         </div>
 
