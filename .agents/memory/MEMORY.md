@@ -1,0 +1,1 @@
+- [Railway + Vercel deployment](railway-vercel-deploy.md) — override install command on both platforms; VITE_API_URL must be set before build or hash won't change.
