@@ -1,0 +1,41 @@
+Railway deployment failed — Build Error
+
+Regenerate the pnpm lockfile by running `pnpm install` locally and committing the updated `pnpm-lock.yaml`. The build failed because the `overrides` configuration in `pnpm-workspace.yaml` does not match what is recorded in `pnpm-lock.yaml`, causing `pnpm install --frozen-lockfile` to abort. The triggering commit only changed frontend files and did not cause this mismatch, so it is a pre-existing issue in the repo.
+
+Repository: https://github.com/sreshieweshie/bml-project
+Branch: main · Commit: 5e25012 — Fix three small issues found during code review
+
+- Remove leftover "use client" Next.js directive from tone.tsx (no-op in Vite)
+- Recolor FAQ page from dark goldenrod to soft blush pink to match pastel theme
+- Fix typing indicator dots in practice chat to use staggered animationDelay (0/150/300ms) instead of broken transition delay classes
+Deployment ID: 623c1af0-9ec3-4c5f-9f35-5ad832f24f37
+Service ID: 5a06c3b8-eabb-458d-b45a-79f24978f27f
+Environment ID: ca6a00f3-0c2d-491f-a3d5-6420c969b675
+
+---
+
+## Problem
+The `@workspace/api-server` service fails during the BUILD stage with Railpack (pnpm). The build runs `pnpm install --frozen-lockfile --prefer-offline` which exits with:
+```
+ERR_PNPM_LOCKFILE_CONFIG_MISMATCH  Cannot proceed with the frozen installation. The current "overrides" configuration doesn't match the value found in the lockfile
+Update your lockfile using "pnpm install --no-frozen-lockfile"
+```
+The start command is `pnpm --filter @workspace/api-server run dev` (dashboard-configured). No Railway config file is used.
+
+## Diagnosis
+The `pnpm-workspace.yaml` file at the repo root contains an `overrides` section with ~80 platform-specific package exclusions and version pins (esbuild, lightningcss, @tailwindcss/oxide, rollup, @expo/ngrok-bin) plus two additional overrides (`@esbuild-kit/esm-loader` and `esbuild: 0.27.3`). At some point this overrides configuration was modified without regenerating `pnpm-lock.yaml`. When pnpm runs with `--frozen-lockfile` (the default in Railway/CI), it detects the mismatch between the current `pnpm-workspace.yaml` overrides and what is recorded in `pnpm-lock.yaml` and refuses to proceed. The triggering commit (5e25012) only changed `.tsx` frontend files and did not modify any dependency or workspace configuration files, confirming this is a pre-existing repo-level issue.
+
+## Fix
+1. **File:** `pnpm-lock.yaml` (repo root)
+2. **Current state:** The lockfile's `overrides` section is out of sync with the `overrides` block in `pnpm-workspace.yaml`.
+3. **Required action:** Run the following command at the repo root:
+   ```
+   pnpm install --no-frozen-lockfile
+   ```
+   Then commit and push the updated `pnpm-lock.yaml`:
+   ```
+   git add pnpm-lock.yaml
+   git commit -m "Regenerate pnpm-lock.yaml to sync overrides with pnpm-workspace.yaml"
+   git push
+   ```
+4. **Why this fixes it:** A freshly generated lockfile will have the `overrides` section matching the current `pnpm-workspace.yaml`, allowing `pnpm install --frozen-lockfile` to succeed during the Railway build.
