@@ -1,0 +1,43 @@
+Railway deployment failed — Build Error
+
+Run `pnpm install` locally from the repo root and commit the regenerated `pnpm-lock.yaml` to fix this build. The build fails because the `overrides` configuration hash in `pnpm-lock.yaml` does not match what pnpm computes from `pnpm-workspace.yaml`, causing `pnpm install --frozen-lockfile` to abort with `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`. This has caused 8 consecutive deployment failures and the lockfile is still out of sync on the current branch.
+
+Repository: https://github.com/sreshieweshie/bml-project
+Branch: main · Commit: 4fb89f6 — Update dependency configuration to ensure consistent builds
+
+Remove duplicate dependency overrides from package.json and regenerate the pnpm-lock.yaml to align with the pnpm-workspace.yaml configuration, resolving build failures caused by lockfile mismatches.
+
+Replit-Commit-Author: Agent
+Replit-Commit-Session-Id: 36814c9a-aa3a-4678-9f56-27e10915b7ce
+Replit-Commit-Checkpoint-Type: full_checkpoint
+Replit-Commit-Event-Id: df5f9d45-11ac-461f-9ea1-6b7233c5ffc5
+Replit-Commit-Screenshot-Url: https://storage.googleapis.com/screenshot-production-us-central1/31ef6114-4cb7-4886-af40-a5b1a0eafb78/36814c9a-aa3a-4678-9f56-27e10915b7ce/nOpmSHv
+Replit-Helium-Checkpoint-Created: true
+Deployment ID: b777803e-dc6b-4891-b599-c82c67829821
+Service ID: 5a06c3b8-eabb-458d-b45a-79f24978f27f
+Environment ID: ca6a00f3-0c2d-491f-a3d5-6420c969b675
+
+---
+
+## Problem
+The `@workspace/api-server` service fails during BUILD with Railpack (pnpm 9.15.9, Node 22.22.3). The install step runs `pnpm install --frozen-lockfile --prefer-offline` and exits with:
+```
+ERR_PNPM_LOCKFILE_CONFIG_MISMATCH  Cannot proceed with the frozen installation. The current "overrides" configuration doesn't match the value found in the lockfile
+```
+The start command is `pnpm --filter @workspace/api-server run dev` (dashboard-configured). No Railway config file is used. 8 consecutive deployments have all failed with this error on commit `4fb89f6e8bdd6aa2ed80572880ca69257b3848d2`. No commits have been pushed to the branch after this one.
+
+## Diagnosis
+pnpm computes a hash of the combined `overrides` configuration from `pnpm-workspace.yaml` and `package.json` and stores it in `pnpm-lock.yaml`. During `--frozen-lockfile` installs, it recomputes this hash and compares it to the stored value, aborting if they differ. The triggering commit removed the `pnpm.overrides` section from `package.json` (20 esbuild platform exclusions that duplicated entries already in `pnpm-workspace.yaml`) and partially regenerated `pnpm-lock.yaml`. However, the regeneration was incomplete — the lockfile's internal configuration hash still does not match what pnpm computes from the current `pnpm-workspace.yaml` overrides (~80+ platform-specific exclusions for esbuild, lightningcss, @tailwindcss/oxide, rollup, @expo/ngrok-bin, plus version pins). An existing Railway bot PR #1 only adds an `allowBuilds` section to `pnpm-workspace.yaml` and does not fix the lockfile mismatch.
+
+## Fix
+1. **File:** `pnpm-lock.yaml` (repo root)
+2. **Current state:** The lockfile contains overrides entries that are structurally correct but its internal configuration hash is stale/mismatched relative to the current `pnpm-workspace.yaml` overrides configuration.
+3. **Required action:** This fix cannot be implemented as a pure file edit. Run the following commands locally from the repo root:
+   ```sh
+   # Ensure you are using pnpm 9.x to match the build environment
+   pnpm install
+   git add pnpm-lock.yaml
+   git commit -m "Regenerate pnpm-lock.yaml to fix overrides config mismatch"
+   git push
+   ```
+4. **Why this resolves the issue:** Running `pnpm install` recomputes the overrides hash from the current `pnpm-workspace.yaml` and writes it into `pnpm-lock.yaml`, making subsequent `--frozen-lockfile` installs succeed. The hash is computed internally by pnpm and cannot be corrected by manually editing the lockfile.
