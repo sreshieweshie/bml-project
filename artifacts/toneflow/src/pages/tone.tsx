@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, Loader2, Info, Lightbulb, AlertTriangle, MessageSquareText } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 type ToneResult = {
   tone: string;
@@ -21,7 +22,7 @@ export default function TonePage() {
     setResult(null);
 
     try {
-      const res = await fetch("/api/tone", {
+      const res = await fetch(apiUrl("/api/tone"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message }),
