@@ -1,0 +1,134 @@
+Has a developer you know lost their peace? Is that developer you? Find a more peaceful way.
+
+
+
+stunning-smile
+
+production
+
+
+
+30 days or $5.00 left
+
+
+Agent
+
+
+
+
+@workspace/api-server
+Deployments
+Variables
+Metrics
+Console
+Settings
+Unexposed service
+US West
+1 Replica
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@workspace/api-server
+/
+8b596cb9
+Failed
+
+Jun 29, 2026, 4:58 PM CDT
+Get Help
+Details
+Build Logs
+Deploy Logs
+Network Flow Logs
+Diagnosis › Try running a diagnosis to understand why this deployment failed.
+
+Diagnose
+Search build logs
+
+You reached the start of the range
+Jun 29, 2026, 4:53 PM
+unpacking archive
+1.2 MB
+10ms
+uploading snapshot
+250.3 KB
+19ms
+using build driver railpack-v0.30.0
+                   
+╭─────────────────╮
+│ Railpack 0.30.0 │
+╰─────────────────╯
+ 
+  ↳ Detected Node
+  ↳ Custom start command detected, skipping Caddy start
+  ↳ Custom start command detected, skipping Caddy start
+  ↳ Using pnpm package manager
+  ↳ Found workspace with 8 packages
+  ↳ Custom start command detected, skipping Caddy start
+            
+  Packages  
+  ──────────
+  node  │  22.22.3  │  railpack default (22)
+  pnpm  │  9.15.9   │  pnpm-lock.yaml (9)
+            
+  Steps     
+  ──────────
+  ▸ install
+    $ pnpm add -g node-gyp
+    $ pnpm install --frozen-lockfile --prefer-offline
+         
+  ▸ build
+    $ pnpm --filter @workspace/api-server build
+            
+  Deploy    
+  ──────────
+    $ pnpm --filter @workspace/api-server run dev
+ 
+
+load build definition from ./railpack-plan.json
+0ms
+
+install apt packages: libatomic1
+3s
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+scheduling build on Metal builder "builder-oqatlv"
+
+install mise packages: node, pnpm
+3s
+mise pnpm@9.15.9 ✓ installed
+
+copy / /app
+180ms
+
+mkdir -p /app/node_modules/.cache
+227ms
+
+pnpm add -g node-gyp
+1s
+Done in 741ms using pnpm v9.15.9
+
+copy /root/.local/state/mise, /etc/mise/config.toml, /usr/local/bin/mise, /mise/installs, /mise/shims cached
+0ms
+
+pnpm install --frozen-lockfile --prefer-offline
+581ms
+Scope: all 9 workspace projects
+ ERR_PNPM_LOCKFILE_CONFIG_MISMATCH  Cannot proceed with the frozen installation. The current "overrides" configuration doesn't match the value found in the lockfile
+Update your lockfile using "pnpm install --no-frozen-lockfile"
+
+Build Failed: build daemon returned an error < failed to solve: process "pnpm install --frozen-lockfile --prefer-offline" did not complete successfully: exit code: 1 >
+You reached the end of the range
+Jun 29, 2026, 5:04 PM
+
+
+100MB
